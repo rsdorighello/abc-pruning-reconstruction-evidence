@@ -1,11 +1,5 @@
 # ABC-P Pruning — Reconstruction Evidence
 
-Supplementary material for the response to **Reviewer #4**, point 2:
-
-> "More details are needed on how the final pruned network is reconstructed. The authors
-> should also provide evidence that the reported computational reductions correspond to
-> the actual reconstructed model."
-
 This repository provides, for one seed of each architecture/dataset combination evaluated
 with **ABC-P** (ρ = 0.50), the pair of checkpoints saved by the training pipeline:
 
@@ -23,8 +17,7 @@ with **ABC-P** (ρ = 0.50), the pair of checkpoints saved by the training pipeli
 Because the pipeline always saves the pre- and post-reconstruction checkpoints,
 `test_acc` vs. `test_acc_pruned` in `manifest.json` is already a direct, per-run
 measurement of whether reconstruction preserves accuracy. Across the full set of
-runs behind the paper's Tables 10–11 (99 runs with both fields recorded), the mean
-absolute difference between the two is **0.003 percentage points** (median 0, max
+runs behind the paper's Tables 10–11 , the mean absolute difference between the two is **0.003 percentage points** (median 0, max
 0.08 p.p.) — i.e., the physically reconstructed model is functionally equivalent to
 the masked model it was derived from.
 
