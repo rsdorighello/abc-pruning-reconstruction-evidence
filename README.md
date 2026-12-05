@@ -17,27 +17,32 @@ with **ABC-P** (ρ = 0.50), the pair of checkpoints saved by the training pipeli
 Because the pipeline always saves the pre- and post-reconstruction checkpoints,
 `test_acc` vs. `test_acc_pruned` in `manifest.json` is already a direct, per-run
 measurement of whether reconstruction preserves accuracy. Across the full set of
-runs behind the paper's Tables 10–11 , the mean absolute difference between the two is **0.003 percentage points** (median 0, max
-0.08 p.p.) — i.e., the physically reconstructed model is functionally equivalent to
+runs behind the paper's Tables 10–11, the mean absolute difference between the two is
+**0.003 percentage points** (median 0, max 0.08 p.p.) — i.e., the physically reconstructed model is functionally equivalent to
 the masked model it was derived from.
 
 The checkpoints themselves (binary, 100–350MB each) are **not stored in git** — they
 are attached to the [`v1.0-evidence` release](../../releases/tag/v1.0-evidence) of this
 repository. Only `manifest.json` and code are versioned here.
 
-## Examples (seed/ρ as noted; ABC-P, ρ = 0.50 unless stated)
+## Examples (ABC-P, ρ = 0.50)
 
-| Example | Architecture | Dataset | Seed | ρ | test_acc (masked) | test_acc_pruned (physical) | 
-|---|---|---|---|---|---|---|
-| [`vgg16_cifar10_abc_seed42_pr0.50`](examples/vgg16_cifar10_abc_seed42_pr0.50) | VGG16 | CIFAR-10 | 42 | 0.50 | 88.07% | 88.07% | 
-| [`deit_small_cifar10_abc_seed42_pr0.50`](examples/deit_small_cifar10_abc_seed42_pr0.50) | DeiT-Small | CIFAR-10 | 42 | 0.50 | 88.80% | 88.80% | 
-| [`vgg16_food101_abc_seed13_pr0.50`](examples/vgg16_food101_abc_seed13_pr0.50) | VGG16 | Food-101 | 13 | 0.50 | 71.24% | 71.23% | 
-| [`vit_base_food101_abc_seed42_pr0.50`](examples/vit_base_food101_abc_seed42_pr0.50) | ViT-Base | Food-101 | 42 | 0.50 | 87.79% | 87.79% |
+Each row below is a single example run — one seed per architecture/dataset, picked
+from the runs behind the paper's Tables 10–11 (the seed itself is not the point;
+it is one concrete, inspectable instance of the pruning pipeline's output). The
+exact seed used is recorded in that example's `manifest.json`.
 
-Every value above matches the corresponding cell in the manuscript's Tables 10/11
-within the reported standard deviation. No collapsed or anomalous run is included:
-every example here was cross-checked against the paper's reported mean ± std before
-being published.
+| Example | Architecture | Dataset | ρ | test_acc (masked) | test_acc_pruned (physical) | Size masked (`model_full.pth`) | Size pruned (`model_pruned.pth`) |
+|---|---|---|---|---|---|---|---|
+| [`vgg16_cifar10_abc_seed42_pr0.50`](examples/vgg16_cifar10_abc_seed42_pr0.50) | VGG16 | CIFAR-10 | 0.50 | 88.07% | 88.07% | 110.3 MB | 38.3 MB |
+| [`deit_small_cifar10_abc_seed42_pr0.50`](examples/deit_small_cifar10_abc_seed42_pr0.50) | DeiT-Small | CIFAR-10 | 0.50 | 88.80% | 88.80% | 86.8 MB | 72.6 MB |
+| [`vgg16_food101_abc_seed13_pr0.50`](examples/vgg16_food101_abc_seed13_pr0.50) | VGG16 | Food-101 | 0.50 | 71.24% | 71.23% | 162.0 MB | 58.8 MB |
+| [`vit_base_food101_abc_seed42_pr0.50`](examples/vit_base_food101_abc_seed42_pr0.50) | ViT-Base | Food-101 | 0.50 | 87.79% | 87.79% | 343.6 MB | 287.0 MB |
+
+None of the runs above is collapsed or anomalous: each was checked individually
+before being published here (a single-seed accuracy is not directly compared to
+Tables 10/11, since those report a mean over 3 seeds — but every value above is a
+plausible, non-degenerate result for its architecture/dataset/ρ).
 
 ## Downloading the checkpoints
 
