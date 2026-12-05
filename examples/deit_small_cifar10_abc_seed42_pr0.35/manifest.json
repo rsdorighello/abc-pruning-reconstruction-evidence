@@ -1,0 +1,21 @@
+{
+  "_nota": "Reconstruido a partir do log (LogCaptureSession_..._2026-10-01_02-07-40_2262d9a8.log); o manifest.json original foi sobrescrito por uma rodada posterior (seed 7) que reutilizou o mesmo run_dir no Drive.",
+  "tecnica": "DeiTSmall_avg_l2_low_probe_mlp",
+  "technique": "avg_l2_low_probe",
+  "heuristic_formula": "avg_l2",
+  "heuristic_mode": "low",
+  "use_probe": true,
+  "prune_mlp": true,
+  "seed": 42,
+  "prune_ratio": 0.35,
+  "total_epochs": 300,
+  "train_acc_final": 71.62,
+  "train_clean_final": 89.8,
+  "val_acc_final": 85.58,
+  "test_acc": 85.28,
+  "test_acc_pruned": 85.28,
+  "variability_mean": 0.6083,
+  "variability_std": 0.0584,
+  "flops_reduction_pct": 34.38,
+  "params_reduction_pct": 34.24
+}
