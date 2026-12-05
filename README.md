@@ -28,7 +28,7 @@ repository. Only `manifest.json` and code are versioned here.
 ## Examples (seed/ρ as noted; ABC-P, ρ = 0.50 unless stated)
 
 | Example | Architecture | Dataset | Seed | ρ | test_acc (masked) | test_acc_pruned (physical) | 
-|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|
 | [`vgg16_cifar10_abc_seed42_pr0.50`](examples/vgg16_cifar10_abc_seed42_pr0.50) | VGG16 | CIFAR-10 | 42 | 0.50 | 88.07% | 88.07% | 
 | [`deit_small_cifar10_abc_seed42_pr0.50`](examples/deit_small_cifar10_abc_seed42_pr0.50) | DeiT-Small | CIFAR-10 | 42 | 0.50 | 88.80% | 88.80% | 
 | [`vgg16_food101_abc_seed13_pr0.50`](examples/vgg16_food101_abc_seed13_pr0.50) | VGG16 | Food-101 | 13 | 0.50 | 71.24% | 71.23% | 
