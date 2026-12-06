@@ -1,7 +1,8 @@
 # ABC-P Pruning — Reconstruction Evidence
 
 This repository provides, for one seed of each architecture/dataset combination evaluated
-with **ABC-P**, the pair of checkpoints saved by the training pipeline. Following the
+with **ABC-P**, the pair of checkpoints saved by the training pipeline (two pruning ratios
+are included for VGG16, to show reconstruction holds across ratios too). Following the
 paper (Tables 10–11), the pruning unit differs by architecture: for **VGG16** (CNN) only
 convolutional **kernels** are pruned; for **DeiT-Small** and **ViT-Base** (Transformers),
 both **attention heads and FFN/MLP units** are pruned (`prune_mlp: true` in `manifest.json`).
@@ -31,30 +32,35 @@ repository. Only `manifest.json` and code are versioned here.
 
 ## Examples
 
-Each row below is a single example run — one seed per architecture/dataset, picked
-from the runs behind the paper's Tables 10–11 (the seed itself is not the point;
-it is one concrete, inspectable instance of the pruning pipeline's output). The
-exact seed used is recorded in that example's `manifest.json`. ρ is **0.35 for
-DeiT-Small** and **0.50 for the other three**: 0.35 is the lowest ratio for which a
-*complete* (full + physically-pruned) checkpoint pair happened to be retained for
-DeiT-Small with FFN pruning enabled — at ρ = 0.50 only the pruned checkpoint survived
-on disk for that architecture, so that ratio was skipped here to avoid publishing an
-incomplete pair.
+Each row below is a single example run, picked from the runs behind the paper's
+Tables 10–11 (the seed itself is not the point; it is one concrete, inspectable
+instance of the pruning pipeline's output). The exact seed used is recorded in
+that example's `manifest.json`. **VGG16** (both datasets) is included at **two
+pruning ratios, ρ = 0.35 and ρ = 0.50**, to show reconstruction holds across
+ratios, not just at one operating point. **DeiT-Small** is only available at
+ρ = 0.35 here: ρ = 0.50 never retained a *complete* (full + physically-pruned)
+checkpoint pair with FFN pruning enabled for that architecture, so it was skipped
+to avoid publishing an incomplete pair. **ViT-Base** has no ρ = 0.35 row because
+the paper itself does not report that ratio for ViT-Base (Table 11 only covers
+ρ = 0.50 and 0.70).
 
 | Example | Architecture | Dataset | Pruned units | ρ | FLOPs reduction | test_acc (masked) | test_acc_pruned (physical) | Size masked (`model_full.pth`) | Size pruned (`model_pruned.pth`) |
 |---|---|---|---|---|---|---|---|---|---|
 | [`vgg16_cifar10_abc_seed42_pr0.50`](examples/vgg16_cifar10_abc_seed42_pr0.50) | VGG16 | CIFAR-10 | kernels | 0.50 | 73.40% | 88.07% | 88.07% | 110.3 MB | 38.3 MB |
+| [`vgg16_cifar10_abc_seed42_pr0.35`](examples/vgg16_cifar10_abc_seed42_pr0.35) | VGG16 | CIFAR-10 | kernels | 0.35 | 56.40% | 92.92% | 92.92% | 110.3 MB | 55.6 MB |
 | [`deit_small_cifar10_abc_seed42_pr0.35`](examples/deit_small_cifar10_abc_seed42_pr0.35) | DeiT-Small | CIFAR-10 | attention heads + FFN | 0.35 | 34.38% | 85.28% | 85.28% | 86.8 MB | 57.1 MB |
 | [`vgg16_food101_abc_seed13_pr0.50`](examples/vgg16_food101_abc_seed13_pr0.50) | VGG16 | Food-101 | kernels | 0.50 | 69.50% | 71.24% | 71.23% | 162.0 MB | 58.8 MB |
+| [`vgg16_food101_abc_seed42_pr0.35`](examples/vgg16_food101_abc_seed42_pr0.35) | VGG16 | Food-101 | kernels | 0.35 | 50.40% | 79.60% | 79.60% | 162.0 MB | 84.4 MB |
 | [`vit_base_food101_abc_seed42_pr0.50`](examples/vit_base_food101_abc_seed42_pr0.50) | ViT-Base | Food-101 | attention heads + FFN | 0.50 | 49.62% | 87.67% | 87.67% | 343.6 MB | 173.6 MB |
 
 The `FLOPs reduction` column is read directly from `manifest.json`'s
 `flops_reduction_pct` and matches the corresponding Table 10/11 cell closely
-(VGG16 rows are within ~1 std of the paper's 3-seed average; the two Transformer
-rows, which prune attention heads **and** FFN, land within 0.3 p.p. of the paper's
-34.38%/49.62% FLOPs figures for ρ = 0.35/0.50 — this is also direct evidence that
-FFN pruning is actually contributing to the reported reduction, not just the
-attention heads). None of the runs above is collapsed or anomalous.
+(VGG16 rows are within ~1 std of the paper's 3-seed average at both ρ; the two
+Transformer rows, which prune attention heads **and** FFN, land within 0.3 p.p.
+of the paper's 34.38%/49.62% FLOPs figures for ρ = 0.35/0.50 — this is also
+direct evidence that FFN pruning is actually contributing to the reported
+reduction, not just the attention heads). None of the runs above is collapsed
+or anomalous.
 
 ## Downloading the checkpoints
 
