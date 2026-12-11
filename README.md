@@ -62,23 +62,6 @@ ratio for ViT-Base — Table 11 only covers ρ = 0.50 and 0.70).
 | [`vit_base_food101_abc_seed42_pr0.50`](examples/vit_base_food101_abc_seed42_pr0.50) | ViT-Base | Food-101 | attention heads + FFN | 0.50 | 49.62% | 87.67% | 87.67% | 343.6 MB | 173.6 MB |
 | [`vit_base_food101_abc_seed7_pr0.70`](examples/vit_base_food101_abc_seed7_pr0.70) | ViT-Base | Food-101 | attention heads + FFN | 0.70 | 69.26% | 85.05% | 85.05% | 343.6 MB | 106.3 MB |
 
-The `FLOPs reduction` column is read directly from `manifest.json`'s
-`flops_reduction_pct` and matches the corresponding Table 10/11 cell closely
-(VGG16 rows are within ~1 std of the paper's 3-seed average at both ρ; the five
-Transformer rows, which prune attention heads **and** FFN, land within 0.3 p.p.
-of the paper's 34.38%/49.27%/92.48%/49.62%/69.26% FLOPs figures for DeiT-Small
-ρ = 0.35/0.50/0.90 and ViT-Base ρ = 0.50/0.70 — this is also direct evidence that
-FFN pruning is actually contributing to the reported reduction, not just the
-attention heads. Test accuracy is likewise consistent with the paper: the
-DeiT-Small ρ = 0.50 row's 88.88% sits within 0.4 p.p. of the paper's 89.28% ± 0.55
-(3-seed mean ± std, the other two seeds at 89.42%/89.75%); the DeiT-Small ρ = 0.90
-row's 75.84% is itself one of the three seeds behind the paper's 74.32% ± 3.17%
-mean at that ratio (the other two seeds are 76.44%/70.67%); and the ViT-Base
-ρ = 0.70 row's 85.05% falls within the paper's 85.30% ± 0.57. None of the runs
-above is collapsed or anomalous — even the ρ = 0.90 DeiT-Small example, despite
-its large accuracy drop relative to lower ratios, reconstructs exactly
-(`test_acc` == `test_acc_pruned`), confirming the drop is a pruning-severity
-effect, not a reconstruction artifact.
 
 ## Downloading the checkpoints
 
