@@ -89,8 +89,6 @@ reduction against `params_reduction_pct` in `manifest.json`.
 
 ## Scope note
 
-This repository intentionally covers only the **ABC-P** technique (the one under
-review), one seed per architecture/dataset. RNR and Random baselines are not
-included: RNR is a dynamic-gating method with no physically reconstructed model by
-design (see paper, Table 10/11 notes), and Random was out of scope for this
-evidence package.
+This repository intentionally covers only the **ABC-P** technique (the one
+under review), with a single representative seed per architecture/dataset/pruning-ratio combination, rather than every run —
+chosen to keep the repository's storage footprint manageable.
