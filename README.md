@@ -23,10 +23,10 @@ Each checkpoint pair below is:
 
 Because the pipeline always saves the pre- and post-reconstruction checkpoints,
 `test_acc` vs. `test_acc_pruned` in `manifest.json` is already a direct, per-run
-measurement of whether reconstruction preserves accuracy. Across the full set of
-runs behind the paper's Tables 10–11, the mean absolute difference between the two is
-**0.003 percentage points** (median 0, max 0.08 p.p.) — i.e., the physically reconstructed model is functionally equivalent to
-the masked model it was derived from.
+measurement of whether reconstruction preserves accuracy — i.e., whether the
+physically reconstructed model is functionally equivalent to the masked model
+it was derived from. See each example's `manifest.json` below for its own
+`test_acc` / `test_acc_pruned` pair.
 
 The checkpoints themselves (binary, 100–350MB each) are **not stored in git** — they
 are attached to the [`v1.0-evidence` release](../../releases/tag/v1.0-evidence) of this
