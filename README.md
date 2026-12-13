@@ -40,15 +40,11 @@ instance of the pruning pipeline's output). The exact seed used is recorded in
 that example's `manifest.json`. **VGG16** (both datasets) is included at **two
 pruning ratios, ρ = 0.35 and ρ = 0.50**, to show reconstruction holds across
 ratios, not just at one operating point. **DeiT-Small** is included at **ρ = 0.35
-and ρ = 0.50**: the original ρ = 0.50 run never retained a complete checkpoint
-pair, so this row comes from a later rerun with the same seed and configuration
-(see that example's `manifest.json`, `run_name` timestamped 2026-12-08). It is also
-included at **ρ = 0.90**: at this ratio the paper's own table (ρ = 0.90, ABC-P row)
+and ρ = 0.50**. It is also included at **ρ = 0.90**: at this ratio the paper's own table (ρ = 0.90, ABC-P row)
 already shows a large accuracy drop (74.32% ± 3.17%, vs. 89.28% at ρ = 0.50), so this
 example demonstrates that reconstruction remains exact even when the pruning itself is
 aggressive enough to remove whole encoder blocks. **ViT-Base** is included at **ρ = 0.50 and
-ρ = 0.70** (it has no ρ = 0.35 row because the paper itself does not report that
-ratio for ViT-Base — Table 11 only covers ρ = 0.50 and 0.70).
+ρ = 0.70**.
 
 | Example | Architecture | Dataset | Pruned units | ρ | FLOPs reduction | test_acc (masked) | test_acc_pruned (physical) | Size masked (`model_full.pth`) | Size pruned (`model_pruned.pth`) |
 |---|---|---|---|---|---|---|---|---|---|
