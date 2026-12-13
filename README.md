@@ -55,7 +55,7 @@ ratio for ViT-Base — Table 11 only covers ρ = 0.50 and 0.70).
 | [`vgg16_cifar10_abc_seed42_pr0.50`](examples/vgg16_cifar10_abc_seed42_pr0.50) | VGG16 | CIFAR-10 | kernels | 0.50 | 73.40% | 88.07% | 88.07% | 110.3 MB | 38.3 MB |
 | [`vgg16_cifar10_abc_seed42_pr0.35`](examples/vgg16_cifar10_abc_seed42_pr0.35) | VGG16 | CIFAR-10 | kernels | 0.35 | 56.40% | 92.92% | 92.92% | 110.3 MB | 55.6 MB |
 | [`deit_small_cifar10_abc_seed42_pr0.35`](examples/deit_small_cifar10_abc_seed42_pr0.35) | DeiT-Small | CIFAR-10 | attention heads + FFN | 0.35 | 34.38% | 85.28% | 85.28% | 86.8 MB | 57.1 MB |
-| [`deit_small_cifar10_abc_seed42_pr0.50`](examples/deit_small_cifar10_abc_seed42_pr0.50) | DeiT-Small | CIFAR-10 | attention heads + FFN | 0.50 | 49.27% | 88.88% | 88.88% | 86.8 MB | 44.2 MB |
+| [`deit_small_cifar10_abc_seed42_pr0.50`](examples/deit_small_cifar10_abc_seed42_pr0.50) | DeiT-Small | CIFAR-10 | attention heads + FFN | 0.50 | 49.27% | 88.67% | 88.67% | 86.8 MB | 44.2 MB |
 | [`deit_small_cifar10_abc_seed42_pr0.90`](examples/deit_small_cifar10_abc_seed42_pr0.90) | DeiT-Small | CIFAR-10 | attention heads + FFN | 0.90 | 92.63% | 75.84% | 75.84% | 86.8 MB | 6.4 MB |
 | [`vgg16_food101_abc_seed13_pr0.50`](examples/vgg16_food101_abc_seed13_pr0.50) | VGG16 | Food-101 | kernels | 0.50 | 69.50% | 71.24% | 71.23% | 162.0 MB | 58.8 MB |
 | [`vgg16_food101_abc_seed42_pr0.35`](examples/vgg16_food101_abc_seed42_pr0.35) | VGG16 | Food-101 | kernels | 0.35 | 50.40% | 79.60% | 79.60% | 162.0 MB | 84.4 MB |
