@@ -11,11 +11,19 @@ model_pruned.pth), this script:
   4. Cross-checks the resulting parameter-count reduction against
      manifest.json's params_reduction_pct.
 
+Note on layer naming: the masked ("full") checkpoint wraps each prunable
+convolution in a masking module, so its conv weights are saved as
+"<layer>.conv.weight"/"<layer>.conv.bias"; the physically reconstructed
+("pruned") checkpoint saves the same layer as a plain nn.Conv2d, i.e.
+"<layer>.weight"/"<layer>.bias". Keys are matched after stripping that
+wrapper suffix, so these are correctly paired instead of silently skipped.
+
 Usage:
     python scripts/verify_reconstruction.py examples/vgg16_cifar10_abc_seed42_pr0.50
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -39,6 +47,45 @@ def load_state_dict(path):
 
 def count_params(sd):
     return sum(v.numel() for v in sd.values() if hasattr(v, "numel"))
+
+
+_CONV_WRAPPER_RE = re.compile(r"\.conv\.(weight|bias)$")
+
+
+def normalize_key(key):
+    """Strip the masking wrapper's '.conv' submodule, if present, so a key
+    such as 'features.0.conv.weight' (masked checkpoint) matches
+    'features.0.weight' (physically reconstructed checkpoint)."""
+    return _CONV_WRAPPER_RE.sub(r".\1", key)
+
+
+def match_keys(sd_full, sd_pruned):
+    """Pair up keys between the two state dicts: first by exact name, then
+    by normalized name (see normalize_key). Returns:
+      pairs         - list of (full_key, pruned_key) pairs
+      only_full     - keys with no match on the pruned side
+      only_pruned   - keys with no match on the full side
+    """
+    norm_full = {}
+    for k in sd_full:
+        norm_full.setdefault(normalize_key(k), []).append(k)
+    norm_pruned = {}
+    for k in sd_pruned:
+        norm_pruned.setdefault(normalize_key(k), []).append(k)
+
+    pairs = []
+    only_full, only_pruned = [], []
+    for nk, full_ks in norm_full.items():
+        pruned_ks = norm_pruned.get(nk)
+        if pruned_ks is None:
+            only_full.extend(full_ks)
+            continue
+        for fk, pk in zip(full_ks, pruned_ks):
+            pairs.append((fk, pk))
+    for nk, pruned_ks in norm_pruned.items():
+        if nk not in norm_full:
+            only_pruned.extend(pruned_ks)
+    return pairs, only_full, only_pruned
 
 
 def main():
@@ -74,24 +121,41 @@ def main():
     sd_full = load_state_dict(full_path)
     sd_pruned = load_state_dict(pruned_path)
 
-    common_keys = [k for k in sd_full if k in sd_pruned]
+    pairs, only_full, only_pruned = match_keys(sd_full, sd_pruned)
     changed = []
-    for k in common_keys:
-        s_full = tuple(sd_full[k].shape)
-        s_pruned = tuple(sd_pruned[k].shape)
+    for fk, pk in pairs:
+        s_full = tuple(sd_full[fk].shape)
+        s_pruned = tuple(sd_pruned[pk].shape)
         if s_full != s_pruned:
-            changed.append((k, s_full, s_pruned))
+            changed.append((fk, pk, s_full, s_pruned))
 
-    print(f"Tensors compared     : {len(common_keys)}")
+    print(f"Tensors compared     : {len(pairs)}  (full checkpoint has {len(sd_full)} tensors, pruned has {len(sd_pruned)})")
     print(f"Tensors with reduced shape (physical pruning observed): {len(changed)}")
+    if only_full or only_pruned:
+        print(f"Tensors with NO match on the other side (unpaired): "
+              f"{len(only_full)} full-only, {len(only_pruned)} pruned-only")
     print()
     if changed:
-        print(f"{'Layer':45s} {'full shape':20s} {'pruned shape':20s}")
-        for k, s_full, s_pruned in changed:
-            print(f"{k:45s} {str(s_full):20s} {str(s_pruned):20s}")
+        print(f"{'Layer (full)':40s} {'Layer (pruned)':30s} {'full shape':20s} {'pruned shape':20s}")
+        for fk, pk, s_full, s_pruned in changed:
+            label_pk = pk if pk != fk else ""
+            print(f"{fk:40s} {label_pk:30s} {str(s_full):20s} {str(s_pruned):20s}")
     else:
         print("No shape changes found — this checkpoint pair does not show physical "
               "structural pruning (expected for the 'No Pruning' baseline).")
+    if only_full:
+        print()
+        print(f"WARNING: {len(only_full)} tensor(s) present only in the full (masked) "
+              f"checkpoint, with no counterpart found in the pruned checkpoint "
+              f"(even after stripping the '.conv' wrapper):")
+        for k in only_full:
+            print(f"  - {k}  shape={tuple(sd_full[k].shape)}")
+    if only_pruned:
+        print()
+        print(f"WARNING: {len(only_pruned)} tensor(s) present only in the pruned checkpoint, "
+              f"with no counterpart found in the full checkpoint:")
+        for k in only_pruned:
+            print(f"  - {k}  shape={tuple(sd_pruned[k].shape)}")
 
     n_full = count_params(sd_full)
     n_pruned = count_params(sd_pruned)
